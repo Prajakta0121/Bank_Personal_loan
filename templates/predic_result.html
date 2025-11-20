@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loan Default Prediction Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #7b2ff7, #00c6ff);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    .result-card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2.5rem;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    h1 {
+      color: #7b2ff7;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    h2 {
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 1.3rem;
+      margin-top: 1.2rem;
+    }
+
+    .positive {
+      color: #1b5e20;
+      background-color: #e8f5e9;
+      border-left: 5px solid #43a047;
+    }
+
+    .negative {
+      color: #b71c1c;
+      background-color: #ffebee;
+      border-left: 5px solid #ef5350;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background-color: #7b2ff7;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      transition: transform 0.3s, background 0.3s;
+      font-weight: 600;
+    }
+
+    a:hover {
+      background-color: #5a12d3;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="result-card">
+    <h1>🏦 Loan Eligibility Result</h1>
+
+    {% if prediction %}
+      {% if prediction == 1 %}
+        <h2 class="negative">⚠ No — You are unlikely to receive the bank's personal loan.</h2>
+      {% else %}
+        <h2 class="positive">✅ Yes — You are likely to receive the bank's personal loan!</h2>
+      {% endif %}
+    {% endif %}
+
+    <a href="/">🔄 Check Again</a>
+  </div>
+</body>
+</html>
